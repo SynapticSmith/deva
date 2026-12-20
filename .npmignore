@@ -1,12 +1,12 @@
-packs/
-private/
+/packs/
+/private/
 
-_site/
-.jekyll-cache/
+/_site/
+/.jekyll-cache/
 .jekyll-metadata
-.sass-cache/
-.bundle/
-vendor/
+/.sass-cache/
+/.bundle/
+/vendor/
 
 *.log
 *.tgz
@@ -15,3 +15,25 @@ vendor/
 Gemfile
 Gemfile.lock
 .ruby-version
+robots.txt
+/.nova/
+/.github/
+
+# Jekyll site pages, layouts and images (not needed to run, test or build a Deva)
+_config.yml
+/_includes/
+/_layouts/
+404.md
+CNAME
+index.md
+docs.md
+/about/
+/assets/
+/core/
+/guide/
+/vibe/
+/vla/
+buddy/index.md
+tests/index.md
+_data/guide.json
+_data/tests.json

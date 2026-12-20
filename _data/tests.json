@@ -2,7 +2,7 @@
 	"id": "41985016213321096966",
 	"title": "Deva Core Tests",
 	"copyright": "Copyright ©2000-2026 Quinn Michaels; All rights reserved.",
-	"VLA": "31711622713594414221",
+	"VLA": "44290378548322292883",
 	"DATA": {
 		"runner": "node:test",
 		"assert": "node:assert/strict",
@@ -49,7 +49,7 @@
 				"file": "06-shutdown.test.js",
 				"title": "Shutdown",
 				"describe": "stop() stops child Devas first, runs the full chain in order to onShutdown, clears features, answers pending asks offline and leaves nothing on the event bus.",
-				"count": 11
+				"count": 14
 			},
 			{
 				"file": "07-help.test.js",
@@ -60,8 +60,8 @@
 			{
 				"file": "08-error.test.js",
 				"title": "Error",
-				"describe": "err() rejects or hands off to onError without calling context(), talks one stamped error packet, and context() and contexts() read each Deva's own vars.context, falling back safely when it is missing. A local method that rejects or throws rejects question() with one error packet, a child ask error is logged by both Devas, and an unknown feature is rejected.",
-				"count": 10
+				"describe": "err() rejects or hands off to onError without calling context(), a lifecycle step such as stop() never calls context() or changes _context, talks one stamped error packet, and context() and contexts() read each Deva's own vars.context, falling back safely when it is missing. A local method that rejects or throws rejects question() with one error packet, a child ask error is logged by both Devas, and an unknown feature is rejected.",
+				"count": 11
 			},
 			{
 				"file": "09-ready-hash.test.js",
@@ -74,6 +74,12 @@
 				"title": "Vocabulary",
 				"describe": "Two Devas in one process each keep their own agent zones, actions, states, intents, beliefs and messages, and neither mutates the shared base config.",
 				"count": 1
+			},
+			{
+				"file": "11-question-lifecycle.test.js",
+				"title": "Question Lifecycle",
+				"describe": "A question runs begin, intake and ingest before ask or answer, announces those devacore events in order, stamps each step's time and hashes, sets isAsk and isCmd, and onBegin or onIntake can pass the question on or stop it.",
+				"count": 12
 			}
 		],
 		"edgecases": [

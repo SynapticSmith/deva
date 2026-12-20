@@ -2,7 +2,7 @@
 // Deva Core Test Suite: shared builder
 // Copyright ©2000-2026 Quinn Michaels; All rights reserved.
 // Owner Signature Required For Lawful Use.
-// Distributed under VLA:31711622713594414221 LICENSE.md
+// Distributed under VLA:44290378548322292883 LICENSE.md
 
 import Client from '../client.json' with {type:'json'};
 import Agent from '../agent.json' with {type:'json'};
@@ -13,7 +13,11 @@ import {dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-export const client = Client.DATA;
+const _client = structuredClone(Client.DATA);
+_client.VLA = pkg.VLA;
+for (const key of Object.keys(_client.features.license.devas)) _client.features.license.devas[key] = pkg.VLA;
+export const client = _client;
+
 export const agent = Agent.DATA;
 export {pkg};
 
@@ -24,7 +28,7 @@ export const info = {
 	version: pkg.version,
 	author: pkg.author.name,
 	email: pkg.author.email,
-	url: pkg.authorurl,
+	url: pkg.homepage,
 	copyright: pkg.copyright,
 	dir: __dirname,
 	git: pkg.repository.url,

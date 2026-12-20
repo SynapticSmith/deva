@@ -2,7 +2,7 @@
 // Deva Core Test Suite: step 5, commands, ask and answers
 // Copyright ©2000-2026 Quinn Michaels; All rights reserved.
 // Owner Signature Required For Lawful Use.
-// Distributed under VLA:31711622713594414221 LICENSE.md
+// Distributed under VLA:44290378548322292883 LICENSE.md
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -71,7 +71,7 @@ test.describe('after init', () => {
 	test('the question event broadcasts the packet', async () => {
 		let heard = false;
 		const on = packet => { heard = packet; };
-		deva.events.once('devacore:question', on);
+		deva.events.once(deva._events.question, on);
 		await deva.question('/greet event');
 		assert.equal(heard.q.text, 'event');
 	});

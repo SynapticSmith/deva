@@ -2,7 +2,7 @@
 // Deva Core Test Suite: step 8, err() and the context lookups
 // Copyright ©2000-2026 Quinn Michaels; All rights reserved.
 // Owner Signature Required For Lawful Use.
-// Distributed under VLA:31711622713594414221 LICENSE.md
+// Distributed under VLA:44290378548322292883 LICENSE.md
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -141,4 +141,15 @@ test('Feature() with an unknown feature rejects with invalid feature', async () 
 	await deva.init(fresh());
 	await assert.rejects(new Promise((resolve, reject) => deva.Feature('nope', resolve, reject)), e => e === deva._messages.invalidfeature);
 	await deva.stop();
+});
+test('a lifecycle step never calls context() or changes _context', async () => {
+	const deva = build({vars: vars()});
+	await deva.init(fresh());
+	let calls = 0;
+	const context = deva.context;
+	deva.context = (...args) => { calls++; return context.apply(deva, args); };
+	const before = deva._context;
+	await deva.stop();
+	assert.equal(calls, 0, 'a lifecycle step does not call context()');
+	assert.equal(deva._context, before, 'a lifecycle step leaves _context alone');
 });
